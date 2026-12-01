@@ -1,0 +1,33 @@
+@font-face {
+    font-family: "main";
+    src: url("fonts/main.ttf") format("truetype");
+    font-display: swap;
+}
+
+body {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 48px;
+    min-height: 100vh;
+    margin: 0;
+    background: #f4efe6;
+    font: "main", system-ui, sans-serif;
+}
+
+#button {
+    width: 280px;
+    height: 280px;
+    border: 0;
+    border-radius: 50%;
+    background: #ff8fb1;
+    box-shadow: inset -14px -16px 0 #f06f98;
+    color: white;
+    font: 20px "main", system-ui, sans-serif;
+    cursor: pointer;
+    transition: transform 80ms, box-shadow 80ms;
+}
+
+#button:hover {
+    transform: translateY(-3px) rotate(-2deg);
+}
