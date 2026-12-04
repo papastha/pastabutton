@@ -1,7 +1,44 @@
-@font-face {
-    font-family: "main";
-    src: url("fonts/main.ttf") format("truetype");
-    font-display: swap;
+@import url("https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap");
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-content: center;
+    background: white url("images/background.png") center / cover no-repeat;
+    cursor: pointer;
+    transition: opacity 0.6s;
+}
+
+#intro div {
+    background: white;
+    text-align: center;
+    color: #333;
+    font-family: "Gaegu", cursive;
+}
+
+#title {
+    margin: 0;
+    font-size: 72px;
+}
+
+#start {
+    margin: 0;
+    font-size: 28px;
+    animation: blink 1s infinite;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+}
+
+#intro.hide {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
 }
 
 body {
@@ -12,7 +49,6 @@ body {
     min-height: 100vh;
     margin: 0;
     background: #f4efe6;
-    font: "main", system-ui, sans-serif;
 }
 
 #button {
@@ -30,4 +66,34 @@ body {
 
 #button:hover {
     transform: translateY(-3px) rotate(-2deg);
+}
+
+#wallet {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: white;
+    color: #6b4a3a;
+}
+
+.coin {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffd36e;
+    color: white;
+    font-size: 14px;
+}
+
+#wallet.bump { animation: bump 300ms; }
+#wallet.broke { animation: shake 300ms; }
+
+@keyframes bump {
+    50% { transform: scale(1.15); }
 }
